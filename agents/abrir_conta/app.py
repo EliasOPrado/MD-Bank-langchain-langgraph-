@@ -37,7 +37,7 @@ class AbrirContaRequest(BaseModel):
 @app.post("/send")
 async def consultar(request: AbrirContaRequest):
     mensagem = request.message
-    if not mesagem:
+    if not mensagem:
         raise HTTPException(status_code=400, detail="Message is required")
     
     try:

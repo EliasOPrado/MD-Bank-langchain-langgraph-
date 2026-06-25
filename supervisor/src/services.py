@@ -1,5 +1,5 @@
 import logging
-# import httpx
+import httpx
 import requests
 import uuid
 
@@ -35,7 +35,7 @@ async def request_agent(message: str, agent: str) -> str:
     payload = {"message": message}
 
     try:
-        logger.ingo(f"Enviando requisição para agente {agent} com mensagem: {message}")
+        logger.info(f"Enviando requisição para agente {agent} com mensagem: {message}")
         response = requests.post(url, json=payload)
         response.raise_for_status()
 
@@ -43,7 +43,7 @@ async def request_agent(message: str, agent: str) -> str:
 
         logger.info(f"Resposta recebida do agente {agent}: {data}")
 
-        return data.get("response", "Sem resposta do agente")
+        return data.get("resposta", "Sem resposta do agente")
     
     except Exception as e:
         logger.error(f"Erro ao se comunicar com o agente {agent}: {e}")
@@ -123,11 +123,19 @@ graph = builder.compile()
 # -----------------------------
 async def executar_supervisor(texto_usuario: str):
 
-    input_state: State = {
+    input_state = {
         "query": texto_usuario,
         "responses": []
     }
 
     result = await graph.ainvoke(input_state)
 
-    return "\n\n".join(result["responses"])
+    respostas = result.get("responses", [])
+
+    if not respostas:
+        return (
+            "Olá! Posso ajudar com cartão de crédito "
+            "ou abertura de conta."
+        )
+
+    return "\n\n".join(respostas)

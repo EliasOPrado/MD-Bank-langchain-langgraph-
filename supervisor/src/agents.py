@@ -19,7 +19,7 @@ _llm = ChatOpenAI(
 )
 
 class RouterOutput(BaseModel):
-    agents = List[str] = Field(
+    agents: List[str] = Field(
         description="Lista de agentes relevantes para a pergunta do usuário. "
     )
 
